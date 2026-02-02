@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Katze Story 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #e6ccff; /* pastel lila */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.6);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 350px;
+    width: 90%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+img {
+    width: 220px;
+    border-radius: 15px;
+}
+
+h2 {
+    color: #5a007a;
+}
+
+button {
+    background: #ff2fb3; /* neon pink */
+    border: none;
+    padding: 12px 18px;
+    margin: 8px;
+    border-radius: 25px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff2fb3;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #ff2fb3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+let name = "";
+
+const app = document.getElementById("app");
+
+function page1(){
+    app.innerHTML = `
+        <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+        <h2>Hey, mit was soll ich dich ansprechen?</h2>
+        <button onclick="selectName('Murat')">Murat</button>
+        <button onclick="selectName('Hayati')">Hayati</button>
+    `;
+}
+
+function selectName(n){
+    name = n;
+    page2();
+}
+
+function page2(){
+    app.innerHTML = `
+        <img src="https://media.giphy.com/media/l4pTfx2qLszoacZRS/giphy.gif">
+        <h2>Was ein wundervoller Name, bin neidisch!</h2>
+        <button onclick="page3()">Danke</button>
+    `;
+}
+
+function page3(){
+    app.innerHTML = `
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+        <h2>Das hier ist Lona, findest du, der GIF passt zu ihr?</h2>
+        <button onclick="page4()">Nein ist zu süß</button>
+        <button onclick="page5()">Ja ist 1zu1 Lona</button>
+    `;
+}
+
+function page4(){
+    app.innerHTML = `
+        <img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif">
+        <h2>Aber sie ist doch noch ein Baby..?</h2>
+        <button onclick="page3()">Zurück</button>
+    `;
+}
+
+function page5(){
+    app.innerHTML = `
+        <img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif">
+        <h2>Aber Lona ist keine Baby-Katze?</h2>
+        <button onclick="page6()">Oh, schligün</button>
+        <button onclick="page7()">Keine Katze aber ein Baby</button>
+    `;
+}
+
+function page6(){
+    app.innerHTML = `
+        <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+        <h2>😂 Alles gut ${name} 💜</h2>
+    `;
+}
+
+function page7(){
+    app.innerHTML = `
+        <img src="https://media.giphy.com/media/l4pTfx2qLszoacZRS/giphy.gif">
+        <h2>Baby-Energy approved 😌💖</h2>
+    `;
+}
+
+page1();
+</script>
+
+</body>
+</html>
